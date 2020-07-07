@@ -5,11 +5,20 @@ If you ever wonder what a git command does internally, you can add `GIT_TRACE=1`
 Ex.:
 
 ```
-❯ GIT_TRACE=1 git branch
-19:42:49.324029 git.c:439               trace: built-in: git branch
-19:42:49.328964 run-command.c:663       trace: run_command: unset GIT_PAGER_IN_USE; LV=-c 'diff-so-fancy | less --tabs=4 -RFX'
-19:42:49.858665 git.c:439               trace: built-in: git config --list
-* master
+❯ GIT_TRACE=1 git clone git@github.com:Nivl/git-go.git
+13:24:39.972530 git.c:442               trace: built-in: git clone git@github.com:Nivl/git-go.git
+Cloning into 'git-go'...
+13:24:39.992184 run-command.c:663       trace: run_command: unset GIT_DIR; ssh git@github.com 'git-upload-pack '\''Nivl/git-go.git'\'''
+13:24:40.789979 run-command.c:663       trace: run_command: git index-pack --stdin -v --fix-thin '--keep=fetch-pack 79492 on melvins-mbp.lan' --check-self-contained-and-connected
+remote: Enumerating objects: 73, done.
+remote: Counting objects: 100% (73/73), done.
+remote: Compressing objects: 100% (48/48), done.
+13:24:40.795303 git.c:442               trace: built-in: git index-pack --stdin -v --fix-thin '--keep=fetch-pack 79492 on melvins-mbp.lan' --check-self-contained-and-connected
+remote: Total 535 (delta 27), reused 53 (delta 21), pack-reused 462
+Receiving objects: 100% (535/535), 1.01 MiB | 1.96 MiB/s, done.
+Resolving deltas: 100% (209/209), done.
+13:24:41.349783 run-command.c:663       trace: run_command: git rev-list --objects --stdin --not --all --quiet --alternate-refs '--progress=Checking connectivity'
+13:24:41.354553 git.c:442               trace: built-in: git rev-list --objects --stdin --not --all --quiet --alternate-refs '--progress=Checking connectivity'
 ```
 
 ## Useful links
